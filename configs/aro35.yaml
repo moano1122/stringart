@@ -1,0 +1,80 @@
+# Aro real: 350 mm interiores, 221 clavos, hilo de poliester negro 120/2.
+geometry:
+  ring_inner_mm: 350.0      # circulo donde van los clavos
+  ring_outer_mm: 400.0      # borde exterior del aro (solo para la plantilla)
+  nails: 221
+  start_angle_deg: 0.0      # clavo 0 a las 12 en punto
+  clockwise: true
+  work_px: 1000             # 0.35 mm/px; sube a 1400-2000 para mas detalle (y mas RAM)
+  min_gap: 15               # evita cuerdas casi tangentes al aro
+
+thread:
+  diameter_mm: 0.15
+  opacity: 1.0              # hilo negro opaco (modelo optico)
+  line_darkness: 40.0       # solo para solver.model = linear
+
+prep:
+  crop: center
+  face_ratio: 0.60
+  crop_scale: 1.0
+  clahe_clip: 0.0            # la foto ya viene contrastada; 1.5-2.5 para fotos planas
+  clahe_tile: 8
+  black_point: 0
+  white_point: 255
+  gamma: 1.0
+  sigmoid_k: 5.0            # curva en S: separa piel de pelo (medido, ver README)
+  sigmoid_center: 0.45
+  output_black: 0           # sube esto si el resultado sale demasiado cargado de hilo
+  output_white: 255
+  unsharp: 0.0
+  rim_falloff_mm: 0.0       # >0 atenua el peso junto al aro y aclara el anillo del borde
+  # limpieza de fondo: none | vignette (esquinas al blanco) | oval | grabcut
+  background_mode: none
+  background_fade: 1.0      # 1.0 = fondo blanco del todo; 0.6-0.8 deja algo de ambiente
+  background_feather_mm: 12.0
+  background_oval: null     # [cx, cy, rx, ry] relativos 0..1 para fijarlo a mano
+  background_weight: 0.6    # el fondo blanco importa menos que el rostro
+  auto_face_weights: true   # elipses sobre rostro, ojos y boca por deteccion Haar
+  face_weight: 2.0          # sin esto el pelo se lleva casi todo el hilo (ver README)
+  eye_weight: 3.0
+  mouth_weight: 2.6
+  ellipses: []              # elipses manuales; si hay alguna, desactiva las automaticas
+
+solver:
+  model: optical            # optical = mismo modelo que el render (recomendado) | linear
+  max_lines: 4500           # techo de seguridad: el modelo optico se detiene antes
+  min_gain: 0.0             # 0 = deja que el solver pare cuando ninguna cuerda mejora
+  gain_window: 100
+  len_pow: 1.0              # 0.5 es el valor del enunciado; 1.0 mide mejor en este aro
+  repeat_penalty: 0.35
+  max_reuse: 2
+  overshoot: 20.0
+  start_nail: 0
+  checkpoint_every: 250
+  seed: 0
+  refine: false             # medido: baja el error del modelo pero borra el detalle facial
+  refine_passes: 1
+  refine_top_k: 3
+
+render:
+  dpi: 300                  # 350 mm -> 4134 px
+  view_distances_m: [1.0, 3.0]
+  view_px: 1200
+  paper_texture: 0.0
+  animate: false
+  animation_every: 50
+  animation_fps: 20
+
+validation:
+  max_per_nail: 80
+  min_ssim: 0.0
+  thread_margin: 0.10
+  baseline: true
+
+export:
+  block_size: 100
+  tts: none                 # none | pyttsx3 (offline, wav) | gtts (internet, mp3)
+  tts_lang: es
+  tts_pause_s: 0.6
+  tts_rate: 170
+  nail_label_every: 10

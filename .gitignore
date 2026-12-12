@@ -1,0 +1,19 @@
+# --- datos personales y resultados: NUNCA al repositorio ---
+input/*
+!input/.gitkeep
+output/
+configs/final_*
+PROMPT_stringart.md
+
+# --- entorno local ---
+.claude/
+.cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
